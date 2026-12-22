@@ -1,0 +1,833 @@
+{
+ "fast": 10,
+ "clips": [
+  {
+   "file": "assets/video/fan.mp4",
+   "poster": "assets/video/fan.webp",
+   "part": "CPU fan",
+   "width": 540,
+   "height": 960,
+   "duration": 40.633,
+   "segments": [
+    {
+     "clip": [
+      0.0,
+      2.233
+     ],
+     "source": [
+      1.9,
+      4.133
+     ],
+     "speed": 1,
+     "phase": "core"
+    },
+    {
+     "clip": [
+      2.233,
+      3.567
+     ],
+     "source": [
+      4.133,
+      17.233
+     ],
+     "speed": 10,
+     "phase": "core"
+    },
+    {
+     "clip": [
+      3.567,
+      10.8
+     ],
+     "source": [
+      17.233,
+      24.467
+     ],
+     "speed": 1,
+     "phase": "approach1"
+    },
+    {
+     "clip": [
+      10.8,
+      12.967
+     ],
+     "source": [
+      24.467,
+      46.133
+     ],
+     "speed": 10,
+     "phase": "approach2"
+    },
+    {
+     "clip": [
+      12.967,
+      16.7
+     ],
+     "source": [
+      46.133,
+      49.867
+     ],
+     "speed": 1,
+     "phase": "approach2"
+    },
+    {
+     "clip": [
+      16.7,
+      18.033
+     ],
+     "source": [
+      49.867,
+      62.9
+     ],
+     "speed": 10,
+     "phase": "approach3"
+    },
+    {
+     "clip": [
+      18.033,
+      22.633
+     ],
+     "source": [
+      62.9,
+      67.5
+     ],
+     "speed": 1,
+     "phase": "approach3"
+    },
+    {
+     "clip": [
+      22.633,
+      40.633
+     ],
+     "source": [
+      67.5,
+      85.5
+     ],
+     "speed": 1,
+     "phase": "skill"
+    }
+   ],
+   "stops": [
+    {
+     "frame": 1,
+     "stage": "start",
+     "clip": 0.0,
+     "source": 1.9
+    },
+    {
+     "frame": 2,
+     "stage": "core",
+     "clip": 1.83,
+     "source": 3.73
+    },
+    {
+     "frame": 3,
+     "stage": "approach1",
+     "clip": 10.4,
+     "source": 24.07
+    },
+    {
+     "frame": 4,
+     "stage": "approach2",
+     "clip": 16.33,
+     "source": 49.5
+    },
+    {
+     "frame": 5,
+     "stage": "approach3",
+     "clip": 22.33,
+     "source": 67.2
+    },
+    {
+     "frame": 6,
+     "stage": "skill",
+     "clip": 25.46,
+     "source": 70.33
+    },
+    {
+     "frame": 7,
+     "stage": "skill",
+     "clip": 27.46,
+     "source": 72.33
+    },
+    {
+     "frame": 8,
+     "stage": "skill",
+     "clip": 29.56,
+     "source": 74.43
+    }
+   ]
+  },
+  {
+   "file": "assets/video/ram.mp4",
+   "poster": "assets/video/ram.webp",
+   "part": "RAM",
+   "width": 540,
+   "height": 960,
+   "duration": 46.733,
+   "segments": [
+    {
+     "clip": [
+      0.0,
+      2.333
+     ],
+     "source": [
+      1.233,
+      3.567
+     ],
+     "speed": 1,
+     "phase": "core"
+    },
+    {
+     "clip": [
+      2.333,
+      4.733
+     ],
+     "source": [
+      3.567,
+      27.5
+     ],
+     "speed": 10,
+     "phase": "core"
+    },
+    {
+     "clip": [
+      4.733,
+      12.3
+     ],
+     "source": [
+      27.5,
+      35.067
+     ],
+     "speed": 1,
+     "phase": "approach1"
+    },
+    {
+     "clip": [
+      12.3,
+      19.033
+     ],
+     "source": [
+      35.067,
+      102.3
+     ],
+     "speed": 10,
+     "phase": "approach2"
+    },
+    {
+     "clip": [
+      19.033,
+      22.333
+     ],
+     "source": [
+      102.3,
+      105.6
+     ],
+     "speed": 1,
+     "phase": "approach2"
+    },
+    {
+     "clip": [
+      22.333,
+      25.133
+     ],
+     "source": [
+      105.6,
+      133.5
+     ],
+     "speed": 10,
+     "phase": "approach3"
+    },
+    {
+     "clip": [
+      25.133,
+      31.433
+     ],
+     "source": [
+      133.5,
+      139.8
+     ],
+     "speed": 1,
+     "phase": "approach3"
+    },
+    {
+     "clip": [
+      31.433,
+      46.733
+     ],
+     "source": [
+      139.8,
+      155.1
+     ],
+     "speed": 1,
+     "phase": "skill"
+    }
+   ],
+   "stops": [
+    {
+     "frame": 9,
+     "stage": "core",
+     "clip": 1.94,
+     "source": 3.17
+    },
+    {
+     "frame": 10,
+     "stage": "approach1",
+     "clip": 11.9,
+     "source": 34.67
+    },
+    {
+     "frame": 11,
+     "stage": "approach2",
+     "clip": 21.93,
+     "source": 105.2
+    },
+    {
+     "frame": 12,
+     "stage": "approach3",
+     "clip": 31.13,
+     "source": 139.5
+    },
+    {
+     "frame": 13,
+     "stage": "skill",
+     "clip": 33.63,
+     "source": 142.0
+    },
+    {
+     "frame": 14,
+     "stage": "skill",
+     "clip": 34.96,
+     "source": 143.33
+    },
+    {
+     "frame": 15,
+     "stage": "skill",
+     "clip": 35.83,
+     "source": 144.2
+    },
+    {
+     "frame": 16,
+     "stage": "skill",
+     "clip": 37.06,
+     "source": 145.43
+    }
+   ]
+  },
+  {
+   "file": "assets/video/connector.mp4",
+   "poster": "assets/video/connector.webp",
+   "part": "Connector",
+   "width": 540,
+   "height": 960,
+   "duration": 46.367,
+   "segments": [
+    {
+     "clip": [
+      0.0,
+      2.867
+     ],
+     "source": [
+      0.0,
+      2.867
+     ],
+     "speed": 1,
+     "phase": "core"
+    },
+    {
+     "clip": [
+      2.867,
+      4.7
+     ],
+     "source": [
+      2.867,
+      21.033
+     ],
+     "speed": 10,
+     "phase": "core"
+    },
+    {
+     "clip": [
+      4.7,
+      12.1
+     ],
+     "source": [
+      21.033,
+      28.433
+     ],
+     "speed": 1,
+     "phase": "approach1"
+    },
+    {
+     "clip": [
+      12.1,
+      17.167
+     ],
+     "source": [
+      28.433,
+      78.867
+     ],
+     "speed": 10,
+     "phase": "approach2"
+    },
+    {
+     "clip": [
+      17.167,
+      20.967
+     ],
+     "source": [
+      78.867,
+      82.667
+     ],
+     "speed": 1,
+     "phase": "approach2"
+    },
+    {
+     "clip": [
+      20.967,
+      26.633
+     ],
+     "source": [
+      82.667,
+      139.067
+     ],
+     "speed": 10,
+     "phase": "approach3"
+    },
+    {
+     "clip": [
+      26.633,
+      29.067
+     ],
+     "source": [
+      139.067,
+      141.5
+     ],
+     "speed": 1,
+     "phase": "approach3"
+    },
+    {
+     "clip": [
+      29.067,
+      46.367
+     ],
+     "source": [
+      141.5,
+      158.8
+     ],
+     "speed": 1,
+     "phase": "skill"
+    }
+   ],
+   "stops": [
+    {
+     "frame": 17,
+     "stage": "core",
+     "clip": 2.47,
+     "source": 2.47
+    },
+    {
+     "frame": 18,
+     "stage": "approach1",
+     "clip": 11.7,
+     "source": 28.03
+    },
+    {
+     "frame": 19,
+     "stage": "approach2",
+     "clip": 20.57,
+     "source": 82.27
+    },
+    {
+     "frame": 20,
+     "stage": "approach3",
+     "clip": 26.67,
+     "source": 139.1
+    },
+    {
+     "frame": 21,
+     "stage": "skill",
+     "clip": 29.17,
+     "source": 141.6
+    },
+    {
+     "frame": 22,
+     "stage": "skill",
+     "clip": 31.37,
+     "source": 143.8
+    },
+    {
+     "frame": 23,
+     "stage": "skill",
+     "clip": 33.17,
+     "source": 145.6
+    },
+    {
+     "frame": 24,
+     "stage": "skill",
+     "clip": 34.47,
+     "source": 146.9
+    }
+   ]
+  },
+  {
+   "file": "assets/video/gpu.mp4",
+   "poster": "assets/video/gpu.webp",
+   "part": "Graphics card",
+   "width": 540,
+   "height": 960,
+   "duration": 50.533,
+   "segments": [
+    {
+     "clip": [
+      0.0,
+      1.733
+     ],
+     "source": [
+      0.833,
+      2.567
+     ],
+     "speed": 1,
+     "phase": "core"
+    },
+    {
+     "clip": [
+      1.733,
+      3.133
+     ],
+     "source": [
+      2.567,
+      16.367
+     ],
+     "speed": 10,
+     "phase": "core"
+    },
+    {
+     "clip": [
+      3.133,
+      9.167
+     ],
+     "source": [
+      16.367,
+      22.4
+     ],
+     "speed": 1,
+     "phase": "approach1"
+    },
+    {
+     "clip": [
+      9.167,
+      11.033
+     ],
+     "source": [
+      22.4,
+      40.833
+     ],
+     "speed": 10,
+     "phase": "approach2"
+    },
+    {
+     "clip": [
+      11.033,
+      13.9
+     ],
+     "source": [
+      40.833,
+      43.7
+     ],
+     "speed": 1,
+     "phase": "approach2"
+    },
+    {
+     "clip": [
+      13.9,
+      16.667
+     ],
+     "source": [
+      43.7,
+      71.233
+     ],
+     "speed": 10,
+     "phase": "approach3"
+    },
+    {
+     "clip": [
+      16.667,
+      20.433
+     ],
+     "source": [
+      71.233,
+      75.0
+     ],
+     "speed": 1,
+     "phase": "approach3"
+    },
+    {
+     "clip": [
+      20.433,
+      50.533
+     ],
+     "source": [
+      75.0,
+      105.1
+     ],
+     "speed": 1,
+     "phase": "skill"
+    }
+   ],
+   "stops": [
+    {
+     "frame": 25,
+     "stage": "core",
+     "clip": 1.34,
+     "source": 2.17
+    },
+    {
+     "frame": 26,
+     "stage": "approach1",
+     "clip": 8.77,
+     "source": 22.0
+    },
+    {
+     "frame": 27,
+     "stage": "approach2",
+     "clip": 13.5,
+     "source": 43.3
+    },
+    {
+     "frame": 28,
+     "stage": "approach3",
+     "clip": 20.13,
+     "source": 74.7
+    },
+    {
+     "frame": 29,
+     "stage": "skill",
+     "clip": 29.8,
+     "source": 84.37
+    },
+    {
+     "frame": 30,
+     "stage": "skill",
+     "clip": 32.93,
+     "source": 87.5
+    },
+    {
+     "frame": 31,
+     "stage": "skill",
+     "clip": 35.83,
+     "source": 90.4
+    },
+    {
+     "frame": 32,
+     "stage": "skill",
+     "clip": 39.9,
+     "source": 94.47
+    }
+   ]
+  },
+  {
+   "file": "assets/video/cpu.mp4",
+   "poster": "assets/video/cpu.webp",
+   "part": "CPU",
+   "width": 540,
+   "height": 960,
+   "duration": 71.733,
+   "segments": [
+    {
+     "clip": [
+      0.0,
+      3.633
+     ],
+     "source": [
+      0.0,
+      3.633
+     ],
+     "speed": 1,
+     "phase": "core"
+    },
+    {
+     "clip": [
+      3.633,
+      4.4
+     ],
+     "source": [
+      3.633,
+      11.133
+     ],
+     "speed": 10,
+     "phase": "core"
+    },
+    {
+     "clip": [
+      4.4,
+      11.5
+     ],
+     "source": [
+      11.133,
+      18.233
+     ],
+     "speed": 1,
+     "phase": "approach1"
+    },
+    {
+     "clip": [
+      11.5,
+      13.2
+     ],
+     "source": [
+      18.233,
+      35.2
+     ],
+     "speed": 10,
+     "phase": "approach2"
+    },
+    {
+     "clip": [
+      13.2,
+      17.167
+     ],
+     "source": [
+      35.2,
+      39.167
+     ],
+     "speed": 1,
+     "phase": "approach2"
+    },
+    {
+     "clip": [
+      17.167,
+      18.4
+     ],
+     "source": [
+      39.167,
+      51.467
+     ],
+     "speed": 10,
+     "phase": "approach3"
+    },
+    {
+     "clip": [
+      18.4,
+      25.633
+     ],
+     "source": [
+      51.467,
+      58.7
+     ],
+     "speed": 1,
+     "phase": "approach3"
+    },
+    {
+     "clip": [
+      25.633,
+      71.733
+     ],
+     "source": [
+      58.7,
+      104.8
+     ],
+     "speed": 1,
+     "phase": "skill"
+    }
+   ],
+   "stops": [
+    {
+     "frame": 33,
+     "stage": "core",
+     "clip": 3.23,
+     "source": 3.23
+    },
+    {
+     "frame": 34,
+     "stage": "approach1",
+     "clip": 11.1,
+     "source": 17.83
+    },
+    {
+     "frame": 35,
+     "stage": "approach2",
+     "clip": 16.77,
+     "source": 38.77
+    },
+    {
+     "frame": 36,
+     "stage": "approach3",
+     "clip": 25.33,
+     "source": 58.4
+    },
+    {
+     "frame": 37,
+     "stage": "skill",
+     "clip": 27.93,
+     "source": 61.0
+    },
+    {
+     "frame": 38,
+     "stage": "skill",
+     "clip": 31.8,
+     "source": 64.87
+    },
+    {
+     "frame": 39,
+     "stage": "skill",
+     "clip": 35.83,
+     "source": 68.9
+    },
+    {
+     "frame": 40,
+     "stage": "skill",
+     "clip": 38.7,
+     "source": 71.77
+    },
+    {
+     "frame": 41,
+     "stage": "skill",
+     "clip": 42.23,
+     "source": 75.3
+    },
+    {
+     "frame": 42,
+     "stage": "skill",
+     "clip": 47.63,
+     "source": 80.7
+    },
+    {
+     "frame": 43,
+     "stage": "skill",
+     "clip": 50.33,
+     "source": 83.4
+    },
+    {
+     "frame": 44,
+     "stage": "skill",
+     "clip": 52.53,
+     "source": 85.6
+    },
+    {
+     "frame": 45,
+     "stage": "skill",
+     "clip": 56.93,
+     "source": 90.0
+    },
+    {
+     "frame": 46,
+     "stage": "skill",
+     "clip": 57.73,
+     "source": 90.8
+    },
+    {
+     "frame": 47,
+     "stage": "skill",
+     "clip": 58.53,
+     "source": 91.6
+    },
+    {
+     "frame": 48,
+     "stage": "finish",
+     "clip": 71.63,
+     "source": 104.7
+    }
+   ]
+  }
+ ]
+}

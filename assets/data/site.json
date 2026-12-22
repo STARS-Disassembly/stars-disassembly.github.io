@@ -1,0 +1,31 @@
+{
+  "organization": "STARS-Disassembly",
+  "short": "STARS*",
+  "title": "STARS*: Staged Agentic Robotic Disassembly System with a Self-Improving Frontier Model",
+  "description": "STARS* is a staged agentic system for industrial disassembly in which one frontier model with fixed weights orchestrates the disassembly of a whole board and controls a real robot from RGB views and the robot state, with code-based skills for contact.",
+  "venue": "arXiv 2026",
+  "authors": [
+    {
+      "name": "Chang Liu"
+    },
+    {
+      "name": "Sibo Tian"
+    },
+    {
+      "name": "Jiuzhou Lei"
+    },
+    {
+      "name": "Xiao Liang"
+    },
+    {
+      "name": "Minghui Zheng",
+      "corresponding": true
+    }
+  ],
+  "affiliation": "Texas A&M University",
+  "links": {
+    "paper": null,
+    "code": null
+  },
+  "arxiv_id": null
+}
