@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build index.html from src/index.html, assets/data/site.json and assets/data/results.json (standard library only).
+"""Build index.html from src/index.html and the files in assets/data (standard library only).
 
   python3 tools/build.py          write index.html and list what is still a placeholder
   python3 tools/build.py --check  exit 1 when index.html is out of date
@@ -15,11 +15,10 @@ SITE = json.loads((ROOT / "assets/data/site.json").read_text("utf-8"))
 BOARDS = json.loads((ROOT / "assets/data/boards.json").read_text("utf-8"))
 RES = json.loads((ROOT / "assets/data/results.json").read_text("utf-8"))
 VIDEOS = json.loads((ROOT / "assets/data/videos.json").read_text("utf-8"))["clips"]
-PAPER = json.loads((ROOT / "assets/data/paper.json").read_text("utf-8"))
+TEXT = json.loads((ROOT / "assets/data/text.json").read_text("utf-8"))["text"]      # every sentence of the page
 OPEN = []                                   # placeholders found while building
 PI = '<span class="pi">&pi;<sub>0.5</sub></span>'
 
-ABSTRACT = (ROOT / "src/abstract.txt").read_text("utf-8").strip()
 SERIES = {  # name, fill; the palette of the paper's figures
     "direct": ("Direct Control", "var(--direct)"),
     "harness": (f"Harness with {PI}", "var(--harness)"),
@@ -32,7 +31,7 @@ KIND_COLOURS = [("CPU fan", "#E8452C"), ("RAM", "#FFD23C"), ("Connector", "#FF3E
 UNSEEN = ('<li data-series="unseen"><svg class="chart-legend__swatch chart-legend__swatch--halo" viewBox="0 0 15 12" aria-hidden="true">'
           '<rect x="1" y="1" width="13" height="10" fill="#8A8A8A" stroke="#fff" stroke-width="2.4"/></svg><span>Unseen part</span></li>')
 SPRITE = """  <svg class="sprite" aria-hidden="true" focusable="false">
-    <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FFD23C"/><path d="M0 0V7" stroke="#14171C" stroke-width="1.6"/></pattern></defs>
+    <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FFD23C"/><path d="M0 0V7" stroke="#191919" stroke-width="1.6"/></pattern></defs>
   </svg>"""
 
 
@@ -43,26 +42,10 @@ def link(key, text):
     if href:
         return f'<a href="{escape(href)}" rel="noopener">{text}</a>'
     OPEN.append(f"links.{key}")
-    return f'<span class="links__off">{text} not yet available</span>'
+    return ""                               # a link that does not exist yet is left out of the page
 
 
 CONTROLS = """<div class="fig-bar" hidden><button type="button" data-act="toggle">Pause</button><button type="button" data-act="replay">Replay</button></div>"""
-
-def algorithm():
-    """Algorithm 1 from paper.json, with one count of lines over the four stages."""
-    out, line = [], 1
-    for p in next(s for s in PAPER["sections"] if s["id"] == "procedure")["parts"]:
-        loop = f'For each {p["for_each"]}' if "for_each" in p else f'Repeat until {p["repeat_until"]}' if "repeat_until" in p else ""
-        steps = "".join(f"<li>{escape(s)}</li>" for s in p["steps"])
-        out.append(f'<li class="algo__stage"><h3>{p["title"]}</h3>' + (f'<p class="algo__loop">{loop}</p>' if loop else "")
-                   + f'<ol start="{line}">{steps}</ol>')
-        line += len(p["steps"])
-        if "finally" in p:
-            out[-1] += f'<ol start="{line}"><li>{escape(p["finally"])}</li></ol>'
-            line += 1
-        out[-1] += "</li>"
-    return "".join(out)
-
 
 def task_row():
     """The five robot videos in the order of the disassembly. assets/js/task.js makes one task of them."""
@@ -81,11 +64,16 @@ def pooled(group):
 
 def counts():
     """Every count that stands beside a rate in the text, from results.json."""
-    of = lambda s, n: f"{s} of {n}"
+    of = lambda s, n: f"{s}&nbsp;of&nbsp;{n}"
     cell = lambda b, g: of(*row(b, g)["cells"][5].split("/"))
+    def rate(b, g, digits=1):
+        s, n = map(int, row(b, g)["cells"][5].split("/"))
+        return f"{100 * s / n:.{digits}f}%"
+
     s, h = pooled("stars_star"), pooled("harness")
-    return {"unseen_stars": f"{100 * s[0] / s[1]:.1f}%", "unseen_harness": f"{100 * h[0] / h[1]:.1f}%", "n_unseen_stars": of(*s), "n_unseen_harness": of(*h),
-            "n_source_stars": cell("Source board", "stars_star"), "n_source_harness": cell("Source board", "harness"), "n_ad_stars": cell("Boards A to D", "stars_star"), "n_ad_harness": cell("Boards A to D", "harness"),
+    return {"unseen_stars": f"{100 * s[0] / s[1]:.1f}%", "unseen_harness": f"{100 * h[0] / h[1]:.1f}%", "source_stars": rate("Source board", "stars_star", 0), "e_stars": rate("Board E", "stars_star"), "e_direct": rate("Board E", "direct"),
+            "n_unseen_stars": of(*s), "n_unseen_harness": of(*h),
+            "n_source_stars": cell("Source board", "stars_star"),
             "n_e_stars": cell("Board E", "stars_star"), "n_e_direct": cell("Board E", "direct")}
 
 
@@ -153,43 +141,43 @@ def row(board, group):
 
 
 def chart_success():
-    W, B = 900, 400
-    y = lambda v: B - v * 3.6
-    out, says = axis(48, W, y, (0, 25, 50, 75, 100)), []
+    W, B = 924, 330
+    y = lambda v: B - v * 2.95
+    out, says = axis(40, W, y, (0, 25, 50, 75, 100)), []
     for i, b in enumerate(("Source board", "Board A", "Board B", "Board C", "Board D", "Board E")):
-        cx = 48 + (W - 48) / 6 * (i + .5)
+        cx = 40 + (W - 40) / 6 * (i + .5)
         for j, g in enumerate(("stars_star", "harness")):
             s, n = map(int, row(b, g)["cells"][5].split("/"))
             p, lo, hi = wilson(s, n)
-            x = cx + (j - .5) * 56
-            out += [bar(x - 25, B, y(p), 50, g), err(x, y(lo), y(hi), 6), text(x, y(hi) - 8, f"{p:.0f}", "val is-main" if g == "stars_star" else "val")]
+            x = cx + (j - .5) * 48
+            out += [bar(x - 21, B, y(p), 42, g), err(x, y(lo), y(hi), 5), text(x, y(hi) - 7, f"{p:.0f}", "val is-main" if g == "stars_star" else "val")]
             says.append(f"{b} {'STARS*' if g == 'stars_star' else 'Harness'} {s}/{n}")
-        out.append(text(cx, B + 26, b))
-    out.append(f'<path class="base" d="M48 {B}H{W}"/>')
-    return svg(W, B + 36, out, "Approach success rate. " + ", ".join(says))
+        out.append(text(cx, B + 24, b))
+    out.append(f'<path class="base" d="M40 {B}H{W}"/>')
+    return svg(W, B + 32, out, "Approach success rate. " + ", ".join(says))
 
 
 def chart_decisions():
-    W, B = 900, 400
-    y = lambda v: B - (math.log10(v) - math.log10(3)) / (math.log10(600) - math.log10(3)) * 380
-    xs = [120 + i * 220 for i in range(4)]
-    out, says = axis(48, W, y, (10, 100)), []
+    W, B = 604, 320
+    y = lambda v: B - (math.log10(v) - math.log10(3)) / (math.log10(600) - math.log10(3)) * 300
+    xs = [84 + i * 152 for i in range(4)]
+    out, says = axis(40, W, y, (10, 100)), []
     for g in ("direct", "stars_star"):
         v = RES["distance_per_decision_mm"][g]
         pts = " ".join(f"{x:.1f},{y(m[0]):.1f}" for x, m in zip(xs, v))
-        out += [f'<polyline points="{pts}" fill="none" stroke="#14171C" stroke-width="8" stroke-linejoin="round"/><polyline points="{pts}" fill="none" stroke="{SERIES[g][1]}" stroke-width="5.4" stroke-linejoin="round"/>']
+        out += [f'<polyline points="{pts}" fill="none" stroke="#191919" stroke-width="5.4" stroke-linejoin="round"/><polyline points="{pts}" fill="none" stroke="{SERIES[g][1]}" stroke-width="3.4" stroke-linejoin="round"/>']
         out += [err(x, y(m[1]), y(m[2]), 6) for x, m in zip(xs, v)]
-        out += [f'<circle cx="{x}" cy="{y(m[0]):.1f}" r="9" fill="{SERIES[g][1]}" stroke="#14171C" stroke-width="1.4"/>' for x, m in zip(xs, v)]
+        out += [f'<circle cx="{x}" cy="{y(m[0]):.1f}" r="6.5" fill="{SERIES[g][1]}" stroke="#191919" stroke-width="1.2"/>' for x, m in zip(xs, v)]
         for i, (x, m) in enumerate(zip(xs, v)):
             label = f"{m[0]:.0f}" if m[0] >= 100 else f"{m[0]:.1f}"
             if g == "direct":
-                out.append(text(x + 15, y(m[0]) - 14, label, "val", "start"))
+                out.append(text(x + 11, y(m[0]) - 11, label, "val", "start"))
             elif i:                         # as in the paper, the shared start is labelled once
-                out.append(text(x - 15, y(m[0]) + 26, label, "val is-main", "end"))
+                out.append(text(x - 11, y(m[0]) + 21, label, "val is-main", "end"))
         says.append(f"{SERIES[g][0]}, after each decision: " + ", ".join(f"{m[0]:.1f}" for m in v[1:]))
-    out += [text(x, B + 26, s) for x, s in zip(xs, ("Start", "Decision 1", "Decision 2", "Decision 3"))]
-    out.append(f'<path class="base" d="M48 {B}H{W}"/>')
-    return svg(W, B + 36, out, "Mean distance to the start pose in mm. " + ". ".join(says))
+    out += [text(x, B + 24, s) for x, s in zip(xs, ("Start", "Decision 1", "Decision 2", "Decision 3"))]
+    out.append(f'<path class="base" d="M40 {B}H{W}"/>')
+    return svg(W, B + 32, out, "Mean distance to the start pose in mm. " + ". ".join(says))
 
 
 def hbars(col, unit):
@@ -202,29 +190,30 @@ def hbars(col, unit):
 
 
 def stages():
+    """The three stages of RSI on board E, one bar each on a scale of 0 to 100%."""
     out = []
     for g in ("online", "stars_star", "offline_plus"):
         r = row("Board E", g)
         s, n = map(int, r["cells"][5].split("/"))
-        out.append(f'<li><div class="stages__bar fill--{g}" style="--v: {100 * s / n:.2f}"><b>{100 * s / n:.1f}<small>%</small></b></div>'
-                   f'<h3>{SERIES[g][0]}</h3><p>{s} of {n} approaches<br>{RES["precision_mm"]["All parts"][g][0]:.1f} mm, {r["time"]} min, {r["tokens"]} tokens</p></li>')
-    return f'<ol class="stages">{"".join(out)}</ol>'
+        out.append(f'<div class="hbars__row hbars__row--{g}"><dt>{SERIES[g][0]}</dt><dd><i class="fill--{g}" style="width: {100 * s / n:.2f}%"></i><b>{100 * s / n:.1f}%</b></dd>'
+                   f'<dd class="hbars__more">{s} of {n} approaches, {RES["precision_mm"]["All parts"][g][0]:.1f} mm, {r["time"]} min, {r["tokens"]} tokens</dd></div>')
+    return f'<dl class="hbars hbars--stages">{"".join(out)}</dl>'
 
 
 def chart_precision():
-    keys, W, B, out, says = ("direct", "online", "stars_star", "offline_plus"), 1320, 400, [], []
-    y = lambda v: B - v * 7.4
+    keys, W, B, out, says = ("direct", "online", "stars_star", "offline_plus"), 924, 330, [], []
+    y = lambda v: B - v * 6.2
     out += axis(40, W, y, (0, 10, 20, 30, 40, 50))
     for k, (kind, d) in enumerate(RES["precision_mm"].items()):
         cx = 40 + (W - 40) / 6 * (k + .5)
         for i, g in enumerate(keys):
             m, lo, hi = d[g]
-            x = cx + (i - 1.5) * 45
-            out += [bar(x - 20, B, y(m), 40, g), err(x, y(lo), y(hi), 5), text(x, y(hi) - 7, f"{m:.1f}", "val is-main" if g == "stars_star" else "val")]
-        out.append(text(cx, B + 27, kind, "is-main" if kind == "All parts" else ""))
+            x = cx + (i - 1.5) * 33
+            out += [bar(x - 14.5, B, y(m), 29, g), err(x, y(lo), y(hi), 4), text(x, y(hi) - 7, f"{m:.1f}", "val is-main" if g == "stars_star" else "val")]
+        out.append(text(cx, B + 24, kind, "is-main" if kind == "All parts" else ""))
         says.append(f"{kind}: " + ", ".join(f"{SERIES[g][0]} {d[g][0]:.1f} mm" for g in keys))
     out.append(f'<path class="base" d="M40 {B}H{W}"/>')
-    return svg(W, B + 38, out, "Mean distance to the start pose. " + ". ".join(says))
+    return svg(W, B + 32, out, "Mean distance to the start pose. " + ". ".join(says))
 
 
 # ---------------------------------------------------------------- board photographs and table
@@ -246,6 +235,14 @@ def boards():
     return "".join(out)
 
 
+def value(c):
+    """How good a cell is: a rate, or a time or number of tokens with the sign turned."""
+    if "/" in c:
+        s, n = map(int, c.split("/"))
+        return s / n
+    return None if c == "\u2013" else -float(c.rstrip("kM")) * {"k": 1e3, "M": 1e6}.get(c[-1], 1)
+
+
 def table():
     head = "".join(f'<th scope="col">{c}</th>' for c in RES["kinds"] + ["All parts", "Time (min)", "Tokens"])
     out = [f'<table class="rt"><thead><tr><th scope="col" class="rt__method">Board, method</th>{head}</tr></thead><tbody>']
@@ -254,11 +251,12 @@ def table():
         out.append(f'<tr><th scope="row" class="rt__method"><var>{r[0]}</var></th>' + "".join(f"<td>{c}</td>" for c in r[1:]) + "<td></td>" * 3 + "</tr>")
     for b in RES["boards"]:
         parts = "".join(f"<td>{c}</td>" for c in b["parts"]) + "<td></td>" * 2 if b["parts"] else "<td></td>" * 8
+        best = [max((v for r in b["rows"] if (v := value((r["cells"] + [r["time"], r["tokens"]])[i])) is not None), default=None) for i in range(8)]     # as in the paper, bold
         label = b["name"] + (", parts" if b["parts"] else "")
         out.append(f'<tr class="rt__first rt__parts"><th scope="rowgroup" class="rt__method rt__group">{label}</th>{parts}</tr>')
         for r in b["rows"]:
-            cls = ' class="is-stars"' if r["group"] == "stars_star" else ""
-            out.append(f'<tr{cls}><th scope="row" class="rt__method">{SERIES[r["group"]][0]}</th>' + "".join(f"<td>{c}</td>" for c in r["cells"] + [r["time"], r["tokens"]]) + "</tr>")
+            cells = r["cells"] + [r["time"], r["tokens"]]
+            out.append(f'<tr><th scope="row" class="rt__method">{SERIES[r["group"]][0]}</th>' + "".join(f"<td><b>{c}</b></td>" if value(c) is not None and value(c) == best[i] else f"<td>{c}</td>" for i, c in enumerate(cells)) + "</tr>")
     return "\n".join(out) + "</tbody></table>"
 
 
@@ -266,7 +264,6 @@ def table():
 
 def build():
     s = SITE
-    short, subtitle = s["title"].split(": ", 1)
     if not s["arxiv_id"]:
         OPEN.append("arxiv_id")
     if s["organization"] == "ORGANIZATION-NAME":
@@ -275,24 +272,33 @@ def build():
     else:
         url = f"https://{s['organization'].lower()}.github.io/"
         og = f'  <link rel="canonical" href="{url}">\n  <meta property="og:url" content="{url}">'
-    bibtex = (f"@misc{{liu2026stars,\n  title         = {{{{{s['title']}}}}},\n  author        = {{{' and '.join(a['name'] for a in s['authors'])}}},\n"
-              f"  year          = {{2026}},\n  eprint        = {{{s['arxiv_id'] or 'ARXIV-ID'}}},\n  archivePrefix = {{arXiv}}\n}}")
+    bibtex = (f"@misc{{liu2026stars,\n  title = {{{{{s['title']}}}}},\n  author = {{{' and '.join(a['name'] for a in s['authors'])}}},\n"
+              f"  year = {{2026}},\n  eprint = {{{s['arxiv_id'] or 'ARXIV-ID'}}},\n  archivePrefix = {{arXiv}}\n}}")
     values = {
         **{k: escape(s[k]) for k in ("title", "short", "description", "venue", "affiliation")},
-        "subtitle": escape(subtitle), "og_url": og, "sprite": SPRITE, "abstract": escape(ABSTRACT), "bibtex": escape(bibtex),
+        "og_url": og, "sprite": SPRITE, "bibtex": escape(bibtex),
         "authors": "".join(f'<span class="author">{escape(a["name"])}{"<sup>*</sup>" if a.get("corresponding") else ""}</span>' for a in s["authors"]),
         "links": link("paper", "Paper") + link("code", "Code"),
-        "action": f'<a class="button" href="{escape(SITE["links"]["paper"])}" rel="noopener">Read the paper</a>' if SITE["links"]["paper"] else '<a class="button" href="#system">See how it works</a>',
         "fig_overview": figures.overview(), "fig_system": figures.system(), "controls": CONTROLS,
         "task_row": task_row(), "task_data": json.dumps([{k: c[k] for k in ("part", "segments", "stops")} for c in VIDEOS], separators=(",", ":")),
-        "approach_marks": approach_marks(), **counts(), "algorithm": algorithm(), 
+        "approach_marks": approach_marks(), **counts(), **{f"t_{k}": v["text"] for k, v in TEXT.items()},
         "boards": boards(), "boards_legend": legend([(k, k, c) for k, c in KIND_COLOURS]).replace("</ul>", UNSEEN + "</ul>"),
         "legend_success": series_legend(("stars_star", "harness")), "legend_decisions": series_legend(("direct", "stars_star")),
         "legend_precision": series_legend(("direct", "online", "stars_star", "offline_plus")),
         "chart_success": chart_success(), "chart_decisions": chart_decisions(), "chart_precision": chart_precision(), "table": table(),
         "bars_time": hbars("time", " min"), "bars_tokens": hbars("tokens", ""), "stages": stages(), "pi": PI,
     }
-    return re.sub(r"\{\{(\w+)\}\}", lambda m: values[m[1]], (ROOT / "src/index.html").read_text("utf-8"))
+    number = 0
+
+    def fill(m):
+        nonlocal number
+        if m[1] == "fig":
+            number += 1
+        if m[1] in ("fig", "fig_again"):
+            return f"Figure {number}" + ("." if m[1] == "fig" else "")
+        return re.sub(r"\{\{(\w+)\}\}", fill, values[m[1]]) if m[1].startswith("t_") else values[m[1]]
+
+    return re.sub(r"\{\{(\w+)\}\}", fill, (ROOT / "src/index.html").read_text("utf-8"))
 
 
 html = build()

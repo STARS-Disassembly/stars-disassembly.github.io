@@ -12,7 +12,6 @@
   <meta property="og:description" content="{{description}}">
 {{og_url}}
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="assets/fonts/font.css">
   <link rel="stylesheet" href="assets/css/site.css">
   <script defer src="assets/js/figures.js"></script>
   <script defer src="assets/js/task.js"></script>
@@ -22,169 +21,67 @@
 {{sprite}}
   <a class="skip" href="#main">Skip to content</a>
 
-  <nav class="rail" aria-label="Chapters of the paper">
+  <nav class="rail" aria-label="Contents">
     <a class="rail__brand" href="#top">{{short}}</a>
     <button class="rail__toggle" type="button" aria-expanded="false" aria-controls="chapters">Contents</button>
     <ol class="rail__list" id="chapters">
-      <li class="is-orange"><a href="#problem">Problem</a></li>
-      <li class="is-orange"><a href="#question">Question</a></li>
-      <li class="is-blue"><a href="#system">System</a></li>
-      <li class="is-green"><a href="#method">Method</a></li>
-      <li class="is-blue"><a href="#experiment">Experiment</a></li>
-      <li class="is-green"><a href="#results">Results</a></li>
-      <li class="is-orange"><a href="#conclusion">Conclusion</a></li>
+      <li><a href="#abstract">Abstract</a></li>
+      <li><a href="#task">Task</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#disassembly">Disassembly</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#conclusion">Conclusion</a></li>
+      <li><a href="#cite">Citation</a></li>
     </ol>
   </nav>
 
   <header class="hero" id="top">
-    <div class="hero__text">
-      <h1><span class="hero__short">{{short}}</span><span class="visually-hidden">: </span><span class="hero__sub">{{subtitle}}</span></h1>
-      <p class="hero__claim">One frontier model learns to take apart desktop motherboards on a real robot. It practices on one board and then works on boards it has not seen.</p>
-      <p class="hero__act">{{action}}</p>
-      <p class="hero__by"><span class="hero__authors">{{authors}}</span><br>{{affiliation}}, {{venue}}. <sup>*</sup>Corresponding author</p>
-    </div>
-    <figure class="hero__fig" data-draw="overview" data-key="hero">
+    <h1>{{title}}</h1>
+    <p class="hero__authors">{{authors}}</p>
+    <p class="hero__by">{{affiliation}}, {{venue}}. <sup>*</sup>Corresponding author</p>
+    <p class="links">{{links}}<a href="#disassembly">Videos</a><a href="#cite">BibTeX</a></p>
+    <figure class="wide" data-draw="overview" data-key="hero">
       <div class="fig__scroll" tabindex="0" role="region" aria-label="Overview figure">{{fig_overview}}</div>
-      <div class="fig__foot"><figcaption>Fig. 1. Overview of STARS*. One frontier model with fixed weights, GPT-6.2 Astra, carries out the disassembly from RGB views and the robot state, with no depth, camera calibration or force signal.</figcaption>{{controls}}</div>
+      <div class="fig__foot"><figcaption>{{fig}} {{t_cap_overview}}</figcaption>{{controls}}</div>
     </figure>
+    <p>{{t_what}}</p>
   </header>
 
   <main id="main">
-    <section class="numbers wrap" aria-labelledby="numbers-h">
-      <div class="numbers__main">
-        <p class="num">{{unseen_stars}}</p>
-        <h2 id="numbers-h">of approaches reach the start pose on five unseen boards, placed at random.</h2>
-      </div>
-      <dl class="numbers__rest">
-        <div><dt>100%</dt><dd>of approaches reach the start pose on the source board, at a new placement, {{n_source_stars}}</dd></div>
-        <div><dt>50%</dt><dd>fewer tokens per successful task than Direct Control by the same model</dd></div>
-        <div><dt>94%</dt><dd>less time per successful task than Direct Control by the same model</dd></div>
-      </dl>
-      <figure class="numbers__marks">{{approach_marks}}<figcaption>One mark per approach of STARS*, {{n_unseen_stars}} filled. A filled mark is an approach that reached the start pose. Marks are grouped by board and component kind, not in the order of the trials.</figcaption></figure>
-    </section>
-
-    <section class="abstract wrap" aria-labelledby="abstract-h">
+    <section id="abstract" aria-labelledby="abstract-h">
       <h2 id="abstract-h">Abstract</h2>
-      <p>{{abstract}}</p>
+      <p>{{t_abstract}}</p>
     </section>
 
-    <!-- Problem -->
-    <section class="problem wrap is-orange" id="problem" data-chapter aria-labelledby="problem-h">
-      <h2 id="problem-h">The fixed, repeatable contact-rich motion of a standard operating procedure (SOP) succeeds only when it starts close enough to the required start pose on the part, a pose that changes with the product and its placement.</h2>
-      <div class="problem__row">
-      <figure><img src="assets/img/frames/12.webp" width="640" height="480" loading="lazy" alt="The open gripper around a RAM module on a motherboard"><figcaption>The open gripper at the end of an approach to a RAM module.</figcaption></figure>
-      <div class="problem__text">
-        <p>Disassembly of end-of-life (EoL) products remains challenging due to uncertainty in condition and configuration variability. While disassembly manipulation also follows SOPs, real-time decision-making and precise initiation of SOP manipulation on the correct components in diverse products remain key bottlenecks in current robotic disassembly systems.</p>
-        <p>This limitation leaves the current practice relying heavily on human expertise, which is labor-intensive and cannot keep pace with the escalating number of EoL products.</p>
+    <section id="task" aria-labelledby="task-h">
+      <h2 id="task-h">Task</h2>
+      <p>{{t_task}}</p>
+      <figure class="wide" data-boards>
+        {{boards_legend}}
+        <ul class="boards">{{boards}}</ul>
+        <figcaption>{{fig}} {{t_cap_boards}}</figcaption>
+      </figure>
+    </section>
+
+    <section id="method" aria-labelledby="method-h">
+      <h2 id="method-h">Method</h2>
+      <p>{{t_method}}</p>
+      <figure class="wide" data-draw="system" data-key="systemwide"><div class="fig__scroll" tabindex="0" role="region" aria-label="System figure">{{fig_system}}</div><div class="fig__foot"><figcaption>{{fig}} {{t_cap_system}}</figcaption>{{controls}}</div></figure>
+      <div class="scrolly wide" data-scrolly="system">
+        <div class="pin"><figure class="" data-draw="system" data-key="system"><div class="fig__scroll" tabindex="0" role="region" aria-label="System figure">{{fig_system}}</div><div class="fig__foot"><figcaption>{{fig_again}}, the module described here.</figcaption>{{controls}}</div></figure></div>
+        <ol class="steps">
+          <li class="step" data-view="2 149 340 448" data-seg="0 8.3"><h3>Demonstrations to skills</h3><p>{{t_step1}}</p></li>
+          <li class="step" data-view="346 149 330 448" data-seg="8.4 15"><h3>Practice on one source board</h3><p>{{t_step2}}</p></li>
+          <li class="step" data-view="674 149 358 448" data-seg="15.2 24"><h3>Self-improvement, audited</h3><p>{{t_step3}}</p></li>
+          <li class="step" data-view="1037 149 341 448" data-seg="24.2 34"><h3>Agentic disassembly of a board</h3><p>{{t_step4}}</p></li>
+        </ol>
       </div>
-      </div>
-      <h3 class="limits__h">What current approaches leave open</h3>
-      <dl class="limits">
-        <div><dt>Vision-language-action (VLA) policies</dt><dd>They perform well in familiar scenes, but they generalize poorly to unseen products and configurations.</dd></div>
-        <div><dt>Direct control by a frontier model</dt><dd>Frontier models, such as GPT-6.2 Astra and Claude Fable 5.2, are general-purpose multimodal models that have shown strong generalization capability. A frontier model that controls a robot, without robot-specific training, is called a robot-use agent (RUA). However, direct control by an RUA can lead to inaccurate final motions, lost progress in long-horizon tasks, and high token costs.</dd></div>
-        <div><dt>Code as policies</dt><dd>The model writes control programs, which only cover the variations anticipated when they were written.</dd></div>
-        <div><dt>Harness engineering and recursive self-improvement (RSI)</dt><dd>The model stays in the control loop and calls post-trained policies as tools, or it revises its own memory, tools, or skills from experience without updating its weights. This has mainly been demonstrated in simulation or on tabletop tasks, often with depth, camera calibration, or force sensing.</dd></div>
-      </dl>
     </section>
 
-    <!-- Question -->
-    <section class="question is-orange" id="question" data-chapter aria-labelledby="question-h">
-      <h2 class="visually-hidden" id="question-h">Question</h2>
-      <p>Can we directly use a frontier model for its ability to generalize to unseen products, and apply RSI on a real industrial task, learning only from RGB views and measured pose errors, to make this generalization precise?</p>
-    </section>
-
-    <!-- System -->
-    <section class="chapter surface is-blue" id="system" data-chapter aria-labelledby="system-h">
-      <h2 class="wrap surface__h" id="system-h">STARS* combines the generalization of the frontier model, the precision of CALIPER, and the reliability of code-based skills in one agentic loop.</h2>
-        <div class="scrolly" data-scrolly="overview">
-          <div class="pin"><figure data-draw="overview" data-key="overview"><div class="fig__scroll">{{fig_overview}}</div><div class="fig__foot"><figcaption>Fig. 1. Overview of STARS*.</figcaption>{{controls}}</div></figure></div>
-          <ol class="steps">
-            <li class="step" data-view="12 9 498 448" data-seg="9.3 13.7"><h3>RGB views and the robot state</h3><p>GPT-6.2 Astra is the core of this system and handles both the orchestration of the long-horizon task and the robot control. It utilizes only RGB views and the robot state, with no depth, camera calibration or force signal.</p></li>
-            <li class="step" data-view="682 9 358 448" data-seg="7.3 9.4"><h3>A core instance directs the board</h3><p>The core Astra observes the board randomly placed on the table and plans the task. It passes each part to a fresh approach instance, with the task description and the frozen CALIPER.</p></li>
-            <li class="step" data-view="12 9 1028 448" data-seg="9.2 13.7"><h3>Three decisions reach the start pose</h3><p>The approach instance reads CALIPER, a library of notes and routines, and has three decisions to reach the start pose of the part. After each decision, it receives new views and the robot state.</p></li>
-            <li class="step" data-view="682 9 358 448" data-seg="13.5 17.7"><h3>A code-based skill removes the part</h3><p>A code-based skill then removes and sorts the part without a model call, and the core instance checks the result. The loop continues until all components have been disassembled.</p></li>
-            <li class="step" data-view="1070 9 298 448" data-seg="0 7.8"><h3>The model writes CALIPER itself</h3><p>The model wrote CALIPER in a recursive self-improvement (RSI) loop on one source board and revised it from measured pose errors. A second model, Claude Fable, audited it before it was frozen for testing.</p></li>
-          </ol>
-        </div>
-    </section>
-
-    <section class="contrib wrap" aria-labelledby="contrib-h">
-      <h2 id="contrib-h">Contributions</h2>
-      <dl>
-        <div><dt>A staged agentic system</dt><dd>STARS* is a staged agentic system for industrial disassembly in which one frontier model with fixed weights orchestrates the disassembly of a whole board and controls a real robot from RGB views and the robot state, with code-based skills for contact.</dd></div>
-        <div><dt>CALIPER, written through audited RSI</dt><dd>Through audited RSI on a single source board, the model writes CALIPER with measured pose errors as feedback. CALIPER records how to measure and move with the robot and its cameras and contains no memorized information about a board, so fresh instances use the frozen library on unseen boards.</dd></div>
-        <div><dt>Offline RSI from recorded trials</dt><dd>Offline RSI allows the model to continue revising CALIPER from recorded trials, without the robot and under a limit of three decisions per approach, to reduce the time and tokens per successful task.</dd></div>
-      </dl>
-    </section>
-
-    <!-- Method -->
-    <section class="chapter surface is-green" id="method" data-chapter aria-labelledby="method-h">
-      <h2 class="wrap surface__h" id="method-h">Through audited RSI on a single source board, the model writes CALIPER with measured pose errors as feedback.</h2>
-      <div class="wrap wide-fig">
-        <p>The approach brings the open gripper to the start pose of the part, and the contact-rich manipulation then removes and sorts the part by the SOP of its kind. The frontier model, whose weights stay fixed, handles the variation and determines the pose where each SOP begins.</p>
-        <figure data-draw="system" data-key="systemwide">
-          <div class="fig__scroll" tabindex="0" role="region" aria-label="System figure, scrolls sideways on narrow screens">{{fig_system}}</div>
-          <div class="fig__foot"><figcaption>Fig. 2. How STARS* is built and used. Top, the chain from demonstrations to the disassembly of a board. Bottom, its four modules.</figcaption>{{controls}}</div>
-        </figure>
-      </div>
-        <div class="scrolly scrolly--right" data-scrolly="system">
-          <div class="pin"><figure data-draw="system" data-key="system"><div class="fig__scroll">{{fig_system}}</div><div class="fig__foot"><figcaption>Fig. 2. The module described here.</figcaption>{{controls}}</div></figure></div>
-          <ol class="steps">
-            <li class="step" data-view="2 149 340 448" data-seg="0 8.3"><h3>Demonstrations to skills</h3><p>A code-based skill implements the SOP for one component kind as a fixed sequence of waypoints from the start pose of a part, through its removal, to its release at the sorting place for its kind.</p><p>A human operator teaches this SOP once by teleoperation. The model selects the frames of this demonstration that become the waypoints, tests the skill from poses at the boundary of the success region, and revises the waypoints from the camera views and the outcome.</p><p>Every final skill removes and sorts its part in 100% of these tests, without a model call.</p></li>
-            <li class="step" data-view="346 149 330 448" data-seg="8.4 15"><h3>Practice on one source board</h3><p>The model first explores on the robot without a task, relating the measured arm displacement to the changes in its RGB views. It then practices approaches. After each one, it assesses the result from its own views, then receives the measured pose error and the number of decisions used as the only feedback, and revises its notes and routines.</p><p>This online practice yields the initial CALIPER, with no limit on decisions.</p></li>
-            <li class="step" data-view="674 149 358 448" data-seg="15.2 24"><h3>Self-improvement, audited</h3><p>Under a limit of three decisions per approach, offline updates and online practice alternate. A revision is kept only if its replays are no worse on the earlier trials and better on the new ones.</p><p>After each round, Claude Fable 5.2 checks the library and how it was produced for memorized positions. CALIPER is frozen only after the final check.</p></li>
-            <li class="step" data-view="1037 149 341 448" data-seg="24.2 34"><h3>Agentic disassembly of a board</h3><p>A core instance directs the disassembly of a board in one conversation. For each part, a fresh approach instance receives the frozen CALIPER.</p><p>The first decision matches a point of the part's feature between the side view and the wrist view and travels to a position above it. The second descends vertically to a pose close to it. The third computes the remaining distance, centers the pads, and descends to the start pose with the gripper open.</p><p>The code-based skill starts from the final pose, and the core instance checks the result.</p></li>
-          </ol>
-        </div>
-    </section>
-
-    <section class="caliper wrap" aria-labelledby="caliper-h">
-      <h2 id="caliper-h">CALIPER is the library that the model writes for itself. It is never edited by humans.</h2>
-      <dl>
-        <div><dt>Contents</dt><dd>CALIPER is stored outside the model as free-text notes and executable routines. The notes describe the robot, the cameras, and the component kinds, and the routines compute moves.</dd></div>
-        <div><dt>Measuring distance</dt><dd>The model reads the same point before and after a measured move, which gives the scale of the image and with it the remaining distance.</dd></div>
-        <div><dt>Excluded by a written criterion</dt><dd>The coordinates of a part, the height of a component or of a start pose, and the record of an individual trial.</dd></div>
-      </dl>
-    </section>
-
-    <section class="algo wrap" aria-labelledby="algo-h">
-      <h2 id="algo-h">Algorithm 1. From the demonstrations to the disassembly of a board</h2>
-      <ol class="algo__stages">{{algorithm}}</ol>
-    </section>
-
-    <!-- Experiment -->
-    <section class="chapter is-blue" id="experiment" data-chapter aria-labelledby="protocol-h">
-        <div class="wrap protocol">
-          <div class="panel__head">
-            <h2 id="protocol-h">Three ways of using the same frontier model</h2>
-            <p>The platform is a UR5e with a Robotiq 2F-85 gripper and extended fingers, a fixed side RGB camera, and an inclined wrist RGB camera. At each placement, we run 10 trials for each part without intervention. An approach succeeds when the final gripper pose lies inside the success region of the component kind.</p>
-          </div>
-          <dl class="ways">
-            <div><dt>STARS*</dt>
-              <dd class="ways__bar"><span class="fill--stars_star">Decision 1</span><span class="fill--stars_star">Decision 2</span><span class="fill--stars_star">Decision 3</span></dd>
-              <dd>A fresh approach instance of GPT-6.2 Astra reads the frozen CALIPER and controls the robot to the start pose within three decisions.</dd></div>
-            <div><dt>Direct Control</dt>
-              <dd class="ways__bar"><span class="fill--direct">Decision 1</span><span class="fill--direct">Decision 2</span><span class="fill--direct">Decision 3</span></dd>
-              <dd>The same frontier model, views, robot state, moves, and task descriptions, without CALIPER. It has the same limit of three decisions and transfers control to the same code-based skill.</dd></div>
-            <div><dt>Astra Harness with {{pi}}</dt>
-              <dd class="ways__bar"><span class="fill--stars_star">Decision 1</span><span class="fill--stars_star">Decision 2</span><span class="fill--harness">{{pi}}</span></dd>
-              <dd>The first two decisions are the same as in STARS*. Control is then transferred to the VLA {{pi}}, which is fine-tuned on source-board data of the last part of the approach and completes it by itself.</dd></div>
-          </dl>
-        </div>
-        <div class="wrap boards-panel" data-boards>
-          <div class="panel__head">
-            <h2 id="boards-h">One source board and five unseen boards</h2>
-            <p>We evaluate STARS* on the source board at a new position and orientation and on five unseen boards. Boards A to D contain parts that are not on the source board, and boards C and D are rotated by a random angle. Board E, with eight parts, also tests Direct Control and two other RSI stages. Online STARS uses the initial CALIPER from the online practice alone. For Offline+ STARS*, the model revises the frozen CALIPER offline from the recorded test trials.</p>
-          </div>
-          {{boards_legend}}
-          <ul class="boards">{{boards}}</ul>
-          <p class="cap">Fig. 3, top. The test boards in the view of the side camera, with the tested components and the CPU socket lever marked by kind. White outlines mark the parts that are not on the source board. Dashed outlines mark the parts under a mounted CPU fan.</p>
-        </div>
-        <div class="wrap panel__head task__intro">
-          <h2>A complete disassembly of an unseen board</h2>
-          <p>STARS* with the frozen CALIPER disassembles one board in the order CPU fan, RAM, connector, graphics card, and CPU. For each part, the model approaches the part, and the code-based skill then removes the part and puts it down.</p>
-        </div>
-        <div class="task" data-task>
+    <section id="disassembly" aria-labelledby="disassembly-h">
+      <h2 id="disassembly-h">Disassembly</h2>
+      <p>{{t_disassembly}}</p>
+        <div class="task wide" data-task>
           <div class="task__stage">
             <div class="task__loop">
               <p class="task__now"><b class="task__module"></b><span class="task__words"></span></p>
@@ -202,96 +99,49 @@
           </div>
           <script type="application/json" class="task__data">{{task_data}}</script>
         </div>
-        <div class="wrap task__note">
-          <p>The figure is the agentic loop of Fig. 1, with the module at work in full colour. The bar follows the time of the recording. It is pale while the robot stands still, as when the model decides, which is played at 10&times;, and strong while the robot moves, which is played in real time.</p>
-          <p>Fig. 3, bottom. Key frames of the complete disassembly of an unseen board, marked by stage: the core instance (Core), the three decisions of the approach instance (1 to 3), and the code-based skill (Skill), which removes and sorts the part. Start and Finish show the board before and after the disassembly.</p>
-        </div>
+      <p class="cap">{{fig}} {{t_cap_disassembly}}</p>
     </section>
 
-    <!-- Results -->
-    <section class="chapter is-green" id="results" data-chapter aria-label="Results">
-        <article class="wrap finding">
-          <h2>STARS* reaches the success region in 100% of approaches on the source board and in {{unseen_stars}} across five unseen boards.</h2>
-          <div class="finding__row">
-            <figure class="chart">{{legend_success}}<div class="chart__scroll">{{chart_success}}</div><figcaption>Fig. 5b. Approach success rate (%) on each board. Error bars show 95% confidence intervals.</figcaption></figure>
-            <div class="finding__text">
-              <p class="num">{{unseen_harness}}</p>
-              <p class="finding__lead">for the harness across the same five unseen boards, {{n_unseen_harness}} approaches, against {{n_unseen_stars}} for STARS*</p>
-              <p>Astra Harness with {{pi}} reaches 18% on the source board ({{n_source_harness}}), all on RAM and the graphics card, and decreases to 3.0% on boards A to D ({{n_ad_harness}}), whose parts and layouts lie outside its fine-tuning data. On these four boards, STARS* reaches 64.0% ({{n_ad_stars}}), from 52% on board B to 82% on board A. The library written on one board thus transfers to unseen boards.</p>
-              <p>Across boards A to D, STARS* reaches every CPU fan, 82% of the graphics cards, 67.5% of the connectors, 60% of the CPUs, and 32% of the RAM modules. The code-based skills removed and sorted the part after 100% of the successful approaches.</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="wrap finding">
-          <h2>Without CALIPER, the same model lacks the precision to end inside the success region.</h2>
-          <div class="finding__pair">
-            <div><p class="num">20.6<small>mm</small></p><p>from the start pose on average with Direct Control, which reaches the success region in 7.6% of approaches on board E ({{n_e_direct}})</p></div>
-            <div><p class="num">5.9<small>mm</small></p><p>with STARS*, which reaches it in 66.2% ({{n_e_stars}}) and ends closer for every component kind</p></div>
-          </div>
-          <figure class="chart chart--wide">{{legend_precision}}<div class="chart__scroll">{{chart_precision}}</div><figcaption>Fig. 4. Precision on board E. Mean distance from the final gripper pose to the start pose (mm), for each component kind and for all parts. Error bars show 95% confidence intervals.</figcaption></figure>
-        </article>
-
-        <article class="wrap finding">
-          <h2>Direct Control needs two decisions for the distance that STARS* covers in one.</h2>
-          <div class="finding__row finding__row--flip">
-            <div class="finding__text">
-              <p class="num">132<small>mm</small></p>
-              <p class="finding__lead">from the start pose after the first decision of STARS*</p>
-              <p>Direct Control is 260 mm away after its first decision. After the second, the distances are 54 mm for STARS* and 132 mm for Direct Control. The difference in precision thus emerges at the first decision.</p>
-            </div>
-            <figure class="chart">{{legend_decisions}}<div class="chart__scroll">{{chart_decisions}}</div><figcaption>Fig. 5a. Mean distance to the start pose (mm, logarithmic scale) on board E at the start and after each of the three decisions. Error bars show 95% confidence intervals.</figcaption></figure>
-          </div>
-        </article>
-
-        <article class="wrap finding">
-          <h2>STARS* spends 94% less time and 50% fewer tokens per successful task than Direct Control.</h2>
-          <div class="finding__cost">
-            <figure><h3>Time per successful task</h3>{{bars_time}}</figure>
-            <figure><h3>Tokens per successful task</h3>{{bars_tokens}}</figure>
-          </div>
-          <p class="cap">Fig. 5c. Time, including robot motion, and tokens per successful task on board E, under the same limit of three decisions. Both include those spent on failed attempts.</p>
-        </article>
-
-        <article class="wrap finding">
-          <h2>Across the stages of RSI, the approach success rate on board E rises from 52.5% to 75.0%.</h2>
-          <div class="finding__row finding__row--stages">
-            {{stages}}
-            <div class="finding__text">
-              <p>Over the same stages, the time per successful task falls from 3.4 to 1.8 min and the tokens from 296k to 216k.</p>
-              <p>Success rises most for the CPU fan, from 5 of 10 approaches with Online STARS to all 10 with STARS*, and for the CPU, from 0 to 3 and then 7 of 10 over the three stages.</p>
-              <p>RAM remains the limiting part. STARS* and Offline+ STARS* each reach it in 6 of 20 approaches.</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="wrap finding finding--table">
-          <h2>Results for each board and component kind</h2>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="Full results table, scrolls sideways">{{table}}</div>
-          <p class="cap">Table I. Success region of each component kind along the jaw opening (x), across it (y), and vertically (z). For each board: the number of parts of each kind, marked unseen when the part is not on the source board, and the successful approaches out of trials, with parts of the same kind pooled. Time, including robot motion, and tokens are per successful task. Board E adds Direct Control and two other RSI stages.</p>
-        </article>
+    <section id="results" aria-labelledby="results-h">
+      <h2 id="results-h">Results</h2>
+      <p>{{t_results}}</p>
+      <dl class="rates wide">
+        <div><dt>{{unseen_stars}}</dt><dd>{{t_rate_unseen}}</dd></div>
+        <div><dt>{{unseen_harness}}</dt><dd>{{t_rate_harness}}</dd></div>
+        <div><dt>{{source_stars}}</dt><dd>{{t_rate_source}}</dd></div>
+        <div><dt>{{e_direct}}</dt><dd>{{t_rate_direct}}</dd></div>
+      </dl>
+      <figure class="wide">{{approach_marks}}<figcaption>{{fig}} {{t_cap_marks}}</figcaption></figure>
+      <h3>Success on each board</h3>
+      <p>{{t_chart_success}}</p>
+      <figure class="wide"><div class="panel">{{legend_success}}<div class="chart__scroll">{{chart_success}}</div></div><figcaption>{{fig}} {{t_cap_success}}</figcaption></figure>
+      <h3>Precision</h3>
+      <p>{{t_chart_precision}}</p>
+      <figure class="wide"><div class="panel">{{legend_precision}}<div class="chart__scroll">{{chart_precision}}</div></div><figcaption>{{fig}} {{t_cap_precision}}</figcaption></figure>
+      <h3>Distance after each decision</h3>
+      <p>{{t_chart_decisions}}</p>
+      <figure class=""><div class="panel">{{legend_decisions}}<div class="chart__scroll">{{chart_decisions}}</div></div><figcaption>{{fig}} {{t_cap_decisions}}</figcaption></figure>
+      <h3>Time and tokens</h3>
+      <p>{{t_chart_cost}}</p>
+      <figure class="wide"><div class="panel"><div class="pair"><div><h4>Time per successful task</h4>{{bars_time}}</div><div><h4>Tokens per successful task</h4>{{bars_tokens}}</div></div></div><figcaption>{{fig}} {{t_cap_cost}}</figcaption></figure>
+      <h3>Stages of RSI</h3>
+      <p>{{t_chart_stages}}</p>
+      <figure class=""><div class="panel">{{stages}}</div><figcaption>{{fig}} {{t_cap_stages}}</figcaption></figure>
+      <h3>All boards and component kinds</h3>
+      <figure class="wide"><div class="table-scroll" tabindex="0" role="region" aria-label="Full results table">{{table}}</div><figcaption>Table 1. {{t_cap_table}}</figcaption></figure>
     </section>
 
-    <!-- Conclusion -->
-    <section class="conclusion is-orange" id="conclusion" data-chapter aria-labelledby="conclusion-h">
-      <div class="wrap">
-        <h2 id="conclusion-h">We conclude that a frontier model can be used directly for its ability to generalize to unseen products, and that RSI on the real task makes this generalization precise.</h2>
-        <figure><img src="assets/img/frames/48.webp" width="640" height="480" loading="lazy" alt="The unseen board after all parts have been removed"><figcaption>The unseen board after the complete disassembly.</figcaption></figure>
-        <div class="conclusion__text">
-          <p>STARS* brings the recursive self-improvement of a frontier model to a precise industrial task on a real robot, without simulation and without updating weights. GPT-6.2 Astra practices on one source board and writes CALIPER, a library describing how to measure and move with its own cameras and robot, from RGB views, the robot state, and measured pose errors.</p>
-          <p>Claude Fable 5.2 audits the library so that it contains no memorized information about a board, and fresh instances use it on unseen boards at new placements and orientations to reach the start pose of the code-based skills.</p>
-          <p>This precision comes from the library that the model writes for itself, since the same model without it rarely ends inside the success region. The model also continues to improve the library offline from recorded trials, which raised the approach success rate at every stage.</p>
-          <p>RAM on unseen boards remains the main open problem. Future work will address it, shorten the approach to one decision, and extend STARS* to other EoL products.</p>
-        </div>
-      </div>
+    <section id="conclusion" aria-labelledby="conclusion-h">
+      <h2 id="conclusion-h">Conclusion</h2>
+      <p>{{t_conclusion}}</p>
     </section>
 
-    <section class="end wrap" id="cite" aria-labelledby="cite-h">
-      <div><h2 id="cite-h">Cite this paper</h2><p class="links">{{links}}</p></div>
-      <div><pre tabindex="0"><code id="bibtex-text">{{bibtex}}</code></pre>
-        <p><button class="button" type="button" data-copy="bibtex-text" aria-live="polite">Copy BibTeX</button></p></div>
+    <section id="cite" aria-labelledby="cite-h">
+      <h2 id="cite-h">Citation</h2>
+      <pre tabindex="0"><code id="bibtex-text">{{bibtex}}</code></pre>
+      <p class="links"><button class="quiet" type="button" data-copy="bibtex-text" aria-live="polite">Copy BibTeX</button></p>
     </section>
   </main>
-  <footer class="wrap footer"><p>{{short}}, {{venue}}</p><p>{{affiliation}}</p><p><a href="#top">Back to top</a></p></footer>
+  <footer class="footer"><p>{{short}}, {{affiliation}}, {{venue}}</p><p><a href="#top">Back to top</a></p></footer>
 </body>
 </html>

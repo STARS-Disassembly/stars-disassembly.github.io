@@ -1,0 +1,129 @@
+{
+ "note": "Every sentence of the page and where it stands in the paper (version of 2026-12-22). Words in double braces are filled by tools/build.py from results.json. After a change run python3 tools/build.py.",
+ "text": {
+  "what": {
+   "text": "STARS* is a staged agentic system in which one frontier model with fixed weights orchestrates the disassembly of a whole board and controls a real robot from RGB views and the robot state.",
+   "source": "Introduction, first contribution, cut"
+  },
+  "abstract": {
+   "text": "Robotic manipulation in industrial practice, such as disassembly of end-of-life (EoL) products, must handle product variation and perform precise, contact-rich operations. Vision-language-action (VLA) policies perform well in familiar scenes, but they generalize poorly to unseen products and configurations. While frontier models such as GPT-6.2 Astra can generalize and control robots directly, they are slow, costly, and inaccurate for high-precision tasks. Recent work uses frontier models to harness other post-trained policies or applies recursive self-improvement (RSI) to advance direct control, but mainly on daily-life tasks in simulation and with multimodal information, such as depth and force sensing. We introduce STARS*, a staged agentic system that brings this self-improvement directly to precise manipulation in an industrial task, motherboard disassembly on a real robot, without simulation. Practicing on one source board, STARS* uses GPT-6.2 Astra to progressively write and recursively revise a library of notes in words and routines in code. The library builds spatial understanding from only RGB views and the robot state, guided by measured pose errors, while one human demonstration per component kind yields the code-based skill. Claude Fable 5.2 audits the whole RSI process for information leakage before the library is frozen. A new Astra with the frozen library then brings the gripper to the start pose of the code-based skill within millimeter tolerances. STARS* reaches the start pose in 100% of approaches on the source board and in 64.6% on five unseen boards, while spending 50% fewer tokens per successful task than direct control by the same model.",
+   "source": "Abstract, as it stands in the live paper on 2026-12-22 17:30"
+  },
+  "task": {
+   "text": "STARS* builds its library on one source board. We evaluate it on the source board at a new position and orientation and on five unseen boards.",
+   "source": "III-D, first paragraph; Introduction, evaluation paragraph, cut"
+  },
+  "method": {
+   "text": "The approach brings the open gripper to the start pose of the part, and a code-based skill then removes and sorts the part. The model writes CALIPER, its library of notes and routines for the approach, through recursive self-improvement (RSI).",
+   "source": "III-A, first paragraph, with the code-based skill named as in the caption of Fig. 1; III-C and III-D, first sentences, joined"
+  },
+  "step1": {
+   "text": "The model turns one demonstration per component kind into a code-based skill, tested within the success region.",
+   "source": "Caption of the system figure (Fig. 2), as it stands"
+  },
+  "step2": {
+   "text": "Online exploration and practice with measured pose errors yield the initial CALIPER.",
+   "source": "Caption of Fig. 2, as it stands"
+  },
+  "step3": {
+   "text": "Offline updates and online practice alternate, Claude Fable audits every round, and CALIPER is frozen after its final check.",
+   "source": "Caption of Fig. 2, two sentences joined and cut"
+  },
+  "step4": {
+   "text": "For each part, a fresh approach instance reads the frozen CALIPER and has at most three decisions to reach the start pose.",
+   "source": "Caption of Fig. 2, last sentence, and III-E, joined"
+  },
+  "disassembly": {
+   "text": "STARS* with the frozen CALIPER disassembles an unseen board, one part after another.",
+   "source": "Caption of Fig. 3, bottom, and IV-C, first paragraph"
+  },
+  "results": {
+   "text": "An approach succeeds when the final gripper pose lies inside the success region of the component kind. Direct Control uses the same model without CALIPER. In Astra Harness with {{pi}}, a VLA fine-tuned on the source board completes each approach.",
+   "source": "III-A, last paragraph; Introduction, evaluation paragraph, split"
+  },
+  "rate_unseen": {
+   "text": "of approaches with STARS* on five unseen boards, {{n_unseen_stars}}",
+   "source": "Introduction, evaluation paragraph; counts from results.json"
+  },
+  "rate_source": {
+   "text": "of approaches with STARS* on the source board at a new placement, {{n_source_stars}}",
+   "source": "Introduction, evaluation paragraph; counts from results.json"
+  },
+  "rate_harness": {
+   "text": "of approaches with Astra Harness on the same five unseen boards, {{n_unseen_harness}}",
+   "source": "Introduction, evaluation paragraph; counts from results.json"
+  },
+  "rate_direct": {
+   "text": "of approaches with Direct Control on board E, against {{e_stars}} with STARS*, {{n_e_direct}} and {{n_e_stars}}",
+   "source": "Introduction, evaluation paragraph; counts from results.json"
+  },
+  "chart_success": {
+   "text": "The library written on one board transfers to unseen boards, from 52% on board B to 82% on board A.",
+   "source": "IV-C, first paragraph, two sentences joined"
+  },
+  "chart_precision": {
+   "text": "On average, Direct Control ends 20.6&nbsp;mm from the start pose and STARS* 5.9&nbsp;mm.",
+   "source": "IV-C, second paragraph, cut"
+  },
+  "chart_decisions": {
+   "text": "Direct Control needs two decisions for the distance that STARS* covers in one.",
+   "source": "IV-C, second paragraph, without \"thus\""
+  },
+  "chart_cost": {
+   "text": "STARS* spends 94% less time and 50% fewer tokens per successful task than Direct Control.",
+   "source": "IV-C, second paragraph, cut"
+  },
+  "chart_stages": {
+   "text": "Across the stages of RSI, the approach success rate on board E rises from 52.5% with Online STARS to 66.2% with STARS* and 75.0% with Offline+ STARS*.",
+   "source": "IV-C, third paragraph, as it stands"
+  },
+  "conclusion": {
+   "text": "A frontier model can be used directly for its ability to generalize to unseen products, and RSI on the real task makes this generalization precise. Thin and visually unclear parts such as RAM remain the main open problem.",
+   "source": "Conclusion of the live paper on 2026-12-22 17:30, two sentences, the first without \"We conclude that\""
+  },
+  "cap_overview": {
+   "text": "Overview of STARS*. The approach instance has three decisions (circled) to reach the start pose. A code-based skill then removes and sorts the part without a model call.",
+   "source": "Caption of Fig. 1, cut"
+  },
+  "cap_boards": {
+   "text": "The source board and the five unseen boards in the view of the side camera. White outlines mark parts that are not on the source board, and dashed outlines mark parts under a mounted CPU fan.",
+   "source": "Caption of Fig. 3, cut; the white outlines are explained in the legend of the figure"
+  },
+  "cap_system": {
+   "text": "How STARS* is built and used. Top, the chain from demonstrations to the disassembly of a board. Bottom, its four modules.",
+   "source": "Caption of Fig. 2, as it stands"
+  },
+  "cap_disassembly": {
+   "text": "A complete disassembly of an unseen board, with the module at work lit in the loop. The bar is strong while the robot moves, shown in real time, and pale while it waits, shown at 10&times;.",
+   "source": "Caption of Fig. 3, bottom, cut; the second sentence explains the player of this page"
+  },
+  "cap_marks": {
+   "text": "Every approach of STARS* on the unseen boards, grouped by board and component kind. A filled mark is an approach that reached the start pose.",
+   "source": "Written for this page; counts from results.json"
+  },
+  "cap_success": {
+   "text": "Approach success rate (%) on each board. Error bars show 95% confidence intervals.",
+   "source": "Caption of Fig. 5, part b"
+  },
+  "cap_precision": {
+   "text": "Mean distance from the final gripper pose to the start pose (mm) on board E. Error bars show 95% confidence intervals.",
+   "source": "Caption of Fig. 4"
+  },
+  "cap_decisions": {
+   "text": "Mean distance to the start pose (mm, logarithmic scale) on board E at the start and after each of the three decisions. Error bars show 95% confidence intervals.",
+   "source": "Caption of Fig. 5, part a"
+  },
+  "cap_cost": {
+   "text": "Time, including robot motion, and tokens per successful task on board E. Both include those spent on failed attempts.",
+   "source": "Caption of Fig. 5, part c, and IV-B, last sentence"
+  },
+  "cap_stages": {
+   "text": "Approach success rate on board E at three stages of RSI. Online STARS uses CALIPER after the online practice only, and Offline+ STARS* uses it after further offline updates from the test trials.",
+   "source": "Caption of Table I, last sentence"
+  },
+  "cap_table": {
+   "text": "Test boards and approach success. Top, the success region of each component kind along the jaw opening (<i>x</i>), across it (<i>y</i>), and vertically (<i>z</i>). For each board, the number of parts and the successful approaches out of trials. Time, including robot motion, and tokens are per successful task. The best values are bold.",
+   "source": "Caption of Table I, cut"
+  }
+ }
+}

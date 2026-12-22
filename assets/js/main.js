@@ -1,7 +1,6 @@
 /* STARS* project page: what scrolling drives. The page is complete without it.
 
-   0. Opening: the camera of Fig. 1 pulls back from the robot to the whole figure, forwards and in reverse.
-   1. Progress rail: how far each chapter has been read, and which one is current.
+   1. Contents bar: which section is being read.
    2. Scroll steps (.scrolly): the step nearest the middle of the screen drives the pinned figure. For a drawing it moves the
       camera (the viewBox) to the module of the step and loops its part of the timeline.
    3. On a phone nothing is pinned: every step of a drawing gets its module as a still picture above its text.
@@ -56,26 +55,12 @@
       });
       if (best === at) return;
       at = best;
+      steps.forEach(function (li, i) { li.classList.toggle("is-current", i === at); });
       var player = (window.STARSFigures || {})[key], d = steps[at].dataset;
       look(d.view.split(" ").map(Number));
       if (player) { var seg = d.seg.split(" "); player.segment(+seg[0], +seg[1]); }
     };
   });
-
-  /* ------------------------------------------------ opening: close on the robot, scrolling pulls back to all of Fig. 1 */
-  var hero = document.querySelector(".hero"), heroSvg = hero.querySelector(".draw"), CLOSE = [14, 10, 494, 446], FULL = heroSvg.getAttribute("viewBox").split(" ").map(Number), whole = null;
-  function smooth(a, b, x) { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
-  function opening() {
-    var p = NARROW.matches ? 0 : STILL ? 1 : Math.max(0, -hero.getBoundingClientRect().top + 52) / Math.max(1, hero.offsetHeight - innerHeight + 52);
-    if (p > 1.4) return;
-    var u = smooth(0.24, 0.86, p), w = CLOSE[2] * Math.pow(FULL[2] / CLOSE[2], u), k = (w - CLOSE[2]) / (FULL[2] - CLOSE[2]);     // an even zoom
-    heroSvg.setAttribute("viewBox", CLOSE.map(function (a, i) { return +(a + (FULL[i] - a) * k).toFixed(2); }).join(" "));
-    heroSvg.setAttribute("preserveAspectRatio", "xMaxYMid meet");
-    hero.style.setProperty("--text", (1 - smooth(0.06, 0.3, p)).toFixed(3));
-    hero.style.setProperty("--cap", smooth(0.75, 0.95, p).toFixed(3));
-    var player = (window.STARSFigures || {}).hero;
-    if (player && whole !== (u > 0.5)) { whole = u > 0.5; if (whole) player.segment(0, player.duration); else player.segment(9.3, 13.7); }
-  }
 
   /* ------------------------------------------------ rail */
   var links = $$(".rail__list a"), chapters = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
@@ -83,13 +68,12 @@
     var line = innerHeight * 0.5;
     chapters.forEach(function (c, i) {
       var r = c.getBoundingClientRect(), p = Math.max(0, Math.min(1, (line - r.top) / r.height));
-      links[i].style.setProperty("--p", p.toFixed(4));
       if (p > 0 && p < 1) links[i].setAttribute("aria-current", "true"); else links[i].removeAttribute("aria-current");
     });
   }
 
   var queued = false;
-  function update() { queued = false; opening(); rail(); stories.forEach(function (f) { f(); }); }
+  function update() { queued = false; rail(); stories.forEach(function (f) { f(); }); }
   function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
   addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", queue);
