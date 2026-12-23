@@ -31,15 +31,14 @@
       <li><a href="#disassembly">Disassembly</a></li>
       <li><a href="#results">Results</a></li>
       <li><a href="#conclusion">Conclusion</a></li>
-      <li><a href="#cite">Citation</a></li>
-    </ol>
+{{cite_nav}}    </ol>
   </nav>
 
   <header class="hero" id="top">
     <h1>{{title}}</h1>
     <p class="hero__authors">{{authors}}</p>
     <p class="hero__by">{{affiliation}}. <sup>*</sup>Corresponding author</p>
-    <p class="links">{{links}}<a href="#disassembly">Videos</a><a href="#cite">BibTeX</a></p>
+    <p class="links">{{links}}<a href="#disassembly">Videos</a>{{cite_link}}</p>
     <figure class="wide" data-draw="overview" data-key="hero">
       <div class="fig__scroll" tabindex="0" role="region" aria-label="Overview figure">{{fig_overview}}</div>
       <div class="fig__foot"><figcaption>{{fig}} {{t_cap_overview}}</figcaption>{{controls}}</div>
@@ -136,12 +135,7 @@
       <p>{{t_conclusion}}</p>
     </section>
 
-    <section id="cite" aria-labelledby="cite-h">
-      <h2 id="cite-h">Citation</h2>
-      <pre tabindex="0"><code id="bibtex-text">{{bibtex}}</code></pre>
-      <p class="links"><button class="quiet" type="button" data-copy="bibtex-text" aria-live="polite">Copy BibTeX</button></p>
-    </section>
-  </main>
+{{cite_section}}  </main>
   <footer class="footer"><p><a href="#top">Back to top</a></p></footer>
 </body>
 </html>

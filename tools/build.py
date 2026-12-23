@@ -278,7 +278,14 @@ def build():
               + (f",\n  eprint = {{{s['arxiv_id']}}},\n  archivePrefix = {{arXiv}}" if s["arxiv_id"] else "") + "\n}")
     values = {
         **{k: escape(s[k]) for k in ("title", "short", "description", "venue", "affiliation")},
-        "og_url": og, "sprite": SPRITE, "bibtex": escape(bibtex),
+        "og_url": og, "sprite": SPRITE,
+        # the citation appears once site.json holds the arXiv identifier
+        "cite_nav": '      <li><a href="#cite">Citation</a></li>\n' if s["arxiv_id"] else "",
+        "cite_link": '<a href="#cite">BibTeX</a>' if s["arxiv_id"] else "",
+        "cite_section": ('    <section id="cite" aria-labelledby="cite-h">\n      <h2 id="cite-h">Citation</h2>\n'
+                         f'      <pre tabindex="0"><code id="bibtex-text">{escape(bibtex)}</code></pre>\n'
+                         '      <p class="links"><button class="quiet" type="button" data-copy="bibtex-text" aria-live="polite">Copy BibTeX</button></p>\n'
+                         '    </section>\n') if s["arxiv_id"] else "",
         "authors": "".join(f'<span class="author">{escape(a["name"])}{"<sup>*</sup>" if a.get("corresponding") else ""}</span>' for a in s["authors"]),
         "links": link("paper", "Paper") + link("code", "Code"),
         "fig_overview": figures.overview(), "fig_system": figures.system(), "controls": CONTROLS,
