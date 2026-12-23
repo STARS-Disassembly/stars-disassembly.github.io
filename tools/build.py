@@ -274,7 +274,8 @@ def build():
         url = f"https://{s['organization'].lower()}.github.io/"
         og = f'  <link rel="canonical" href="{url}">\n  <meta property="og:url" content="{url}">'
     bibtex = (f"@misc{{liu2026stars,\n  title = {{{{{s['title']}}}}},\n  author = {{{' and '.join(a['name'] for a in s['authors'])}}},\n"
-              f"  year = {{2026}},\n  eprint = {{{s['arxiv_id'] or 'ARXIV-ID'}}},\n  archivePrefix = {{arXiv}}\n}}")
+              f"  year = {{2026}}"
+              + (f",\n  eprint = {{{s['arxiv_id']}}},\n  archivePrefix = {{arXiv}}" if s["arxiv_id"] else "") + "\n}")
     values = {
         **{k: escape(s[k]) for k in ("title", "short", "description", "venue", "affiliation")},
         "og_url": og, "sprite": SPRITE, "bibtex": escape(bibtex),

@@ -11,7 +11,7 @@ python3 tools/build.py --check  # exit 1 when index.html is out of date
 
 Preview: `python3 tools/serve.py`, then open http://127.0.0.1:8000. The server of Python itself cannot seek in videos.
 
-- `assets/data/site.json`: organization name, title, authors, links, arXiv identifier. A link that is `null` shows as not yet available.
+- `assets/data/site.json`: organization name, title, authors, links, arXiv identifier. A link that is `null` is left out of the page, and without an arXiv identifier the BibTeX entry has no eprint lines.
 - `assets/data/results.json`: the numbers of the table and the charts, as in the paper.
 - `assets/data/boards.json`: the outlines of the marked parts on the six board photographs (960 x 720).
 - `assets/data/text.json`: every sentence and caption of the page, each with the place in the paper from which it comes. Correct the text there. Numbers in double braces are filled from `results.json`.
