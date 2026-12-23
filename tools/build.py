@@ -3,6 +3,7 @@
 
   python3 tools/build.py          write index.html and list what is still a placeholder
   python3 tools/build.py --check  exit 1 when index.html is out of date
+  --palette paper|blue            colour treatment of assets/css/palettes.css, for both calls; paper is the default
 """
 import json, math, re, sys
 from html import escape
@@ -31,7 +32,7 @@ KIND_COLOURS = [("CPU fan", "#E8452C"), ("RAM", "#FFD23C"), ("Connector", "#FF3E
 UNSEEN = ('<li data-series="unseen"><svg class="chart-legend__swatch chart-legend__swatch--halo" viewBox="0 0 15 12" aria-hidden="true">'
           '<rect x="1" y="1" width="13" height="10" fill="#8A8A8A" stroke="#fff" stroke-width="2.4"/></svg><span>Unseen part</span></li>')
 SPRITE = """  <svg class="sprite" aria-hidden="true" focusable="false">
-    <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FFD23C"/><path d="M0 0V7" stroke="#191919" stroke-width="1.6"/></pattern></defs>
+    <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="hatch__ground" width="7" height="7" fill="#FFD23C"/><path class="hatch__line" d="M0 0V7" stroke="#191919" stroke-width="1.6"/></pattern></defs>
   </svg>"""
 
 
@@ -165,9 +166,9 @@ def chart_decisions():
     for g in ("direct", "stars_star"):
         v = RES["distance_per_decision_mm"][g]
         pts = " ".join(f"{x:.1f},{y(m[0]):.1f}" for x, m in zip(xs, v))
-        out += [f'<polyline points="{pts}" fill="none" stroke="#191919" stroke-width="5.4" stroke-linejoin="round"/><polyline points="{pts}" fill="none" stroke="{SERIES[g][1]}" stroke-width="3.4" stroke-linejoin="round"/>']
+        out += [f'<polyline class="line__edge" points="{pts}" fill="none" stroke="#191919" stroke-width="5.4" stroke-linejoin="round"/><polyline points="{pts}" fill="none" stroke="{SERIES[g][1]}" stroke-width="3.4" stroke-linejoin="round"/>']
         out += [err(x, y(m[1]), y(m[2]), 6) for x, m in zip(xs, v)]
-        out += [f'<circle cx="{x}" cy="{y(m[0]):.1f}" r="6.5" fill="{SERIES[g][1]}" stroke="#191919" stroke-width="1.2"/>' for x, m in zip(xs, v)]
+        out += [f'<circle class="line__dot" cx="{x}" cy="{y(m[0]):.1f}" r="6.5" fill="{SERIES[g][1]}" stroke="#191919" stroke-width="1.2"/>' for x, m in zip(xs, v)]
         for i, (x, m) in enumerate(zip(xs, v)):
             label = f"{m[0]:.0f}" if m[0] >= 100 else f"{m[0]:.1f}"
             if g == "direct":
@@ -302,6 +303,11 @@ def build():
 
 
 html = build()
+palette = sys.argv[sys.argv.index("--palette") + 1] if "--palette" in sys.argv else "paper"   # assets/css/palettes.css
+if palette not in ("paper", "blue"):
+    sys.exit("--palette is paper or blue")
+if True:                                    # "paper" (the hues of the paper's charts) is the page's palette
+    html = html.replace('<html lang="en">', f'<html lang="en" data-palette="{palette}">').replace('  <link rel="stylesheet" href="assets/css/site.css">\n', '  <link rel="stylesheet" href="assets/css/site.css">\n  <link rel="stylesheet" href="assets/css/palettes.css">\n')
 target = ROOT / "index.html"
 if "--check" in sys.argv:
     sys.exit(0 if target.exists() and target.read_text("utf-8") == html else "index.html is out of date, run tools/build.py")

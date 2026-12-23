@@ -1,0 +1,53 @@
+/* Two colour treatments, linked only by python3 tools/build.py --palette paper|blue. Loaded after site.css.
+   First the colours of each, then the finish that both share. */
+
+[data-palette="paper"] {          /* the hues of the paper's charts */
+  --stars: #FFD23C; --online: #FAE4AA; --direct: #E09F8F; --harness: #339C4C;
+  --hatch-ground: #FFD23C; --hatch-line: #967314;
+  --stars-edge: #FFD23C; --online-edge: #DCC078; --direct-edge: #E09F8F; --harness-edge: #339C4C;
+  --mark: #FFD23C; --mark-text: #1E1E1E; --mark-edge: #1E1E1E;
+}
+[data-palette="blue"] {           /* the blue of the agentic loop, the baselines grey */
+  --stars: #3961AD; --online: #AEC2E6; --direct: #A8A39E; --harness: #DCDCE0;      /* light enough to differ from Online STARS in grey */
+ 
+  --hatch-ground: #274377; --hatch-line: #FFFFFF;
+  --stars-edge: #3961AD; --online-edge: #8CA6D6; --direct-edge: #A8A39E; --harness-edge: #ACACB2;
+  --mark: #FFD23C; --mark-text: #1E1E1E; --mark-edge: #1E1E1E;      /* a blue frame is lost on the blue modules */
+}
+
+[data-palette] { --link: #2F57A3; --empty: #ECECEE; --rule: #D9D9DD; --grid: #E8E8EB; --error: #464646; }
+
+/* charts: flat fills on the white page between two hairlines */
+[data-palette] .panel { margin-inline: 0; padding: 20px 0; border-block: 1px solid var(--rule); border-radius: 0; background: none; }
+[data-palette] :is(.svgchart .bar, .chart-legend__swatch:not(.chart-legend__swatch--halo) rect) { stroke: none; }
+[data-palette] rect[fill="var(--online)"] { stroke: var(--online-edge) !important; stroke-width: .8; }
+[data-palette="blue"] rect[fill="var(--harness)"] { stroke: var(--harness-edge) !important; stroke-width: .8; }
+[data-palette] .hatch__ground { fill: var(--hatch-ground); }
+[data-palette] .hatch__line { stroke: var(--hatch-line); stroke-width: 1.3; }
+[data-palette] .svgchart .err { stroke: var(--error); stroke-width: 1; }
+[data-palette="blue"] .svgchart .err { filter: drop-shadow(0 0 .7px #fff) drop-shadow(0 0 .7px #fff); }      /* seen on the dark bars too */
+[data-palette] .svgchart .base { stroke: var(--error); stroke-width: 1; }
+[data-palette] .svgchart .grid { stroke: var(--grid); }
+[data-palette] .line__edge { display: none; }
+[data-palette] .line__dot { stroke: #fff; stroke-width: 1.5; }
+[data-palette] .hbars i { border: 0; }
+[data-palette] .fill--online { box-shadow: inset 0 0 0 .8px var(--online-edge); }
+[data-palette="blue"] .fill--harness { box-shadow: inset 0 0 0 .8px var(--harness-edge); }
+[data-palette] .fill--offline_plus { background: repeating-linear-gradient(-45deg, var(--hatch-line) 0 1.3px, var(--hatch-ground) 1.3px 7px); }
+
+/* the marks of the approaches */
+[data-palette] .approaches rect { stroke: none; }
+[data-palette] .approaches rect.miss { fill: var(--empty); }
+
+/* the module at work in the drawings */
+[data-palette] :is(.glow, .trace, .ring) { stroke: var(--mark); }
+[data-palette] .glow--num { stroke: none; }
+[data-palette] .glow--num circle { fill: var(--mark); stroke: var(--mark-edge); }
+[data-palette] .glow--num text { fill: var(--mark-text); }
+[data-palette] .token:not(.token--1, .token--2) { fill: var(--mark); stroke: var(--mark-edge); }
+[data-palette] .token:not(.token--1, .token--2) .token__halo { fill: var(--mark); }
+
+/* the clips that wait, and the links */
+[data-palette] .is-running .tile:not(.is-now):not(.is-done) .tile__pic { opacity: .6; }
+[data-palette] .is-running .tile:not(.is-now):hover .tile__pic { opacity: 1; }
+[data-palette] :is(a, .fig-bar button, .quiet):focus-visible { text-decoration: underline; text-underline-offset: .18em; }

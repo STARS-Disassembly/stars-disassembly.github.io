@@ -19,6 +19,8 @@ Preview: `python3 tools/serve.py`, then open http://127.0.0.1:8000. The server o
 - `tools/figures.py`: the overview and the system figure, drawn as SVG, with the timeline of each animation. `assets/js/figures.js` plays the timelines and the board marks. `assets/js/main.js` moves the pinned figure: each step of `src/index.html` names the part of the drawing to show (`data-view`, SVG units) and of its timeline to play (`data-seg`, seconds). Without JavaScript, with reduced motion and in print the page shows the complete still figures.
 - `src/index.html`: the order of the page. Figures are numbered in this order by `tools/build.py`. `assets/css/site.css`, `assets/js/main.js`: edited directly.
 
+Two colour treatments wait for a choice: `python3 tools/build.py --palette paper` or `--palette blue`. Their colours stand at the top of `assets/css/palettes.css`. Without the option the page is built as before.
+
 ## Filling the placeholders
 
 - **Figure photographs:** `assets/img/fig/` holds the photographs of the two drawings, `assets/img/frames/01.webp` to `48.webp` the key frames (640 x 480, row by row), and `assets/img/fig/keyframes.webp` the same frames as one sheet of 8 x 6, which the page shows below the videos.
