@@ -70,6 +70,7 @@ figcaption, .cap { max-width: var(--col); margin: 14px auto 0; font-size: var(--
 .hero .wide { margin-top: 36px; }
 .fig__foot { display: grid; grid-template-columns: 1fr minmax(0, var(--col)) 1fr; }
 .fig__foot figcaption { grid-column: 2; margin-inline: 0; }
+.fig__foot figcaption.vh { height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* read aloud, not shown */
 .fig-bar { display: flex; gap: 18px; justify-self: end; margin-top: 14px; }
 .fig-bar[hidden] { display: none; }
 .fig-bar button, .quiet { padding: 0; border: 0; background: none; font-size: var(--small); line-height: 1.44; color: var(--link); }
