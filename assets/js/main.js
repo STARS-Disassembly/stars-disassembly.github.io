@@ -64,13 +64,14 @@
 
   /* ------------------------------------------------ rail */
   var links = $$(".rail__list a"), chapters = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  var picked = -1;                                      // a clicked item stays marked until the reader scrolls, also where the page ends before its section
   function rail() {
-    var line = innerHeight * 0.5;
-    chapters.forEach(function (c, i) {
-      var r = c.getBoundingClientRect(), p = Math.max(0, Math.min(1, (line - r.top) / r.height));
-      if (p > 0 && p < 1) links[i].setAttribute("aria-current", "true"); else links[i].removeAttribute("aria-current");
-    });
+    var at = picked;
+    if (at < 0) chapters.forEach(function (c, i) { if (c.getBoundingClientRect().top < innerHeight / 2) at = i; });
+    links.forEach(function (a, i) { if (i === at) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
   }
+  links.forEach(function (a, i) { a.addEventListener("click", function () { picked = i; rail(); }); });
+  ["wheel", "touchmove", "pointerdown", "keydown"].forEach(function (e) { addEventListener(e, function () { picked = -1; }, { passive: true }); });
 
   var queued = false;
   function update() { queued = false; rail(); stories.forEach(function (f) { f(); }); }
