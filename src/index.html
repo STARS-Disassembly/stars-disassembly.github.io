@@ -39,6 +39,26 @@
     <p class="hero__authors">{{authors}}</p>
     <p class="hero__by">{{affiliation}}. <sup>*</sup>Corresponding author</p>
     <p class="links">{{links}}<a href="#disassembly">Videos</a>{{cite_link}}</p>
+    <div class="wide film"><video class="film__video" controls playsinline preload="metadata" width="960" height="540" poster="assets/video/film.webp" aria-label="STARS* explained in three minutes"><source src="assets/video/film.mp4" type="video/mp4"><a href="assets/video/film.mp4">Film (MP4)</a></video><button class="film__play" type="button" hidden aria-label="Play the film"><svg viewBox="0 0 10 12" width="10" height="12" aria-hidden="true" focusable="false"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg><span class="film__time">3:08</span></button></div>
+    <script>
+      (function () {        // a small play mark on the still film, the browser's controls while it runs. Inline, so that they do not show before the first click
+        var box = document.currentScript.previousElementSibling, video = box.querySelector(".film__video"), play = box.querySelector(".film__play"), time = box.querySelector(".film__time");
+        function length() { var d = Math.floor(video.duration); if (d) time.textContent = Math.floor(d / 60) + ":" + ("0" + d % 60).slice(-2); }
+        function start(e) {
+          e.preventDefault();                               // in full screen the browser would take the same click as a pause
+          video.removeEventListener("click", start);
+          video.controls = true;
+          if (document.activeElement === play) video.focus({ preventScroll: true });      // the keyboard goes on from the mark to the controls
+          play.hidden = true;
+          video.play();                                     // after the end it starts from the beginning
+        }
+        function still() { video.controls = false; play.hidden = false; video.addEventListener("click", start); }
+        play.addEventListener("click", start);
+        video.addEventListener("ended", function () { video.load(); still(); });            // back to the poster
+        video.addEventListener("loadedmetadata", length);
+        still(); length();
+      })();
+    </script>
     <figure class="wide" data-draw="overview" data-key="hero">
       <div class="fig__scroll" tabindex="0" role="region" aria-label="Overview figure">{{fig_overview}}</div>
       <div class="fig__foot"><figcaption>{{fig}} {{t_cap_overview}}</figcaption>{{controls}}</div>

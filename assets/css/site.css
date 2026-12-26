@@ -68,6 +68,12 @@ figcaption, .cap { max-width: var(--col); margin: 14px auto 0; font-size: var(--
 .links { display: flex; flex-wrap: wrap; gap: 2px 26px; margin-top: 12px; font-size: 18px; }
 .links__off { color: var(--soft); }
 .hero .wide { margin-top: 36px; }
+.film { position: relative; }
+.film__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.film__video:not([controls]) { cursor: pointer; }      /* before the start and after the end. The script stands beside it in src/index.html */
+.film__play { position: absolute; right: 16px; top: 16px; display: flex; align-items: center; gap: 8px; padding: 2px 9px; border: 0; background: rgba(255, 255, 255, .94); font-size: var(--small); line-height: 1.44; color: var(--ink); }
+.film__play[hidden] { display: none; }
+.film__play:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .18em; }
 .fig__foot { display: grid; grid-template-columns: 1fr minmax(0, var(--col)) 1fr; }
 .fig__foot figcaption { grid-column: 2; margin-inline: 0; }
 .fig__foot figcaption.vh { height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* read aloud, not shown */
@@ -266,6 +272,7 @@ code { font: inherit; }
   main > section > h3 { margin-top: 40px; }
   .hero .wide, p + figure, .rates, .rates + figure, .task { margin-top: 24px; }
   figure .fig__scroll > .draw { width: 900px; max-width: none; }
+  .film__play { right: 10px; top: 10px; background: rgba(255, 255, 255, .6); }
   .fig__foot { display: flex; flex-direction: column-reverse; }
   .fig__foot .fig-bar { justify-self: start; margin-top: 10px; }
   .fig__foot figcaption { margin-top: 6px; }
@@ -303,4 +310,4 @@ code { font: inherit; }
 }
 @media (min-width: 621px) and (max-width: 900px) { .boards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
-@media print { .rail, .pin, .fig-bar { display: none; } .scrolly { display: block; } .step__pic { display: block; max-width: 420px; } .js .step { min-height: 0; color: inherit; } .is-running { height: auto; } .is-running .task__stage { position: static; } }
+@media print { .rail, .pin, .fig-bar, .film__play { display: none; } .scrolly { display: block; } .step__pic { display: block; max-width: 420px; } .js .step { min-height: 0; color: inherit; } .is-running { height: auto; } .is-running .task__stage { position: static; } }

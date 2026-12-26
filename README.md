@@ -16,6 +16,7 @@ Preview: `python3 tools/serve.py`, then open http://127.0.0.1:8000. The server o
 - `assets/data/boards.json`: the outlines of the marked parts on the six board photographs (960 x 720).
 - `assets/data/text.json`: every sentence and caption of the page, each with the place in the paper from which it comes. Correct the text there. Numbers in double braces are filled from `results.json`.
 - `assets/data/videos.json`: the five robot videos in `assets/video/`, with the segments of each clip (clip time, source time, speed, phase) and the moments of its key frames. `assets/video/*_end.webp` is the last frame of each clip. `assets/js/task.js` plays the five clips as one disassembly and drives the agentic loop of Fig. 1 beside them.
+- `assets/video/film.mp4`: the film at the top of the page, with its poster `assets/video/film.webp` and its few lines of script beside it in `src/index.html`.
 - `tools/figures.py`: the overview and the system figure, drawn as SVG, with the timeline of each animation. `assets/js/figures.js` plays the timelines and the board marks. `assets/js/main.js` moves the pinned figure: each step of `src/index.html` names the part of the drawing to show (`data-view`, SVG units) and of its timeline to play (`data-seg`, seconds). Without JavaScript, with reduced motion and in print the page shows the complete still figures.
 - `src/index.html`: the order of the page. Figures are numbered in this order by `tools/build.py`. `assets/css/site.css`, `assets/js/main.js`: edited directly.
 
